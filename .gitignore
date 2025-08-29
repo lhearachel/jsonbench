@@ -1,0 +1,11 @@
+subprojects/cJSON-*
+subprojects/benchmark-*
+subprojects/nlohmann_json-*
+subprojects/rapidjson-*
+subprojects/simdjson-*
+subprojects/yyjson-*
+subprojects/packagecache/
+subprojects/.wraplock
+
+compile_commands.json
+.cache/

@@ -1,0 +1,101 @@
+diff -crB --new-file yyjson-0.12.0/meson.build yyjson-0.12.0-patched/meson.build
+*** yyjson-0.12.0/meson.build	1969-12-31 16:00:00.000000000 -0800
+--- yyjson-0.12.0-patched/meson.build	2025-08-28 19:39:25.268320786 -0700
+***************
+*** 0 ****
+--- 1,34 ----
++ project('yyjson', 'c', version: '0.12.0', license: 'MIT', meson_version: '>=1.1.0')
++ 
++ option_defs = []
++ option_names = [
++   'YYJSON_DISABLE_READER',
++   'YYJSON_DISABLE_WRITER',
++   'YYJSON_DISABLE_INCR_READER',
++   'YYJSON_DISABLE_UTILS',
++   'YYJSON_DISABLE_FAST_FP_CONV',
++   'YYJSON_DISABLE_NON_STANDARD',
++   'YYJSON_DISABLE_UTF8_VALIDATION',
++   'YYJSON_DISABLE_UNALIGNED_MEMORY_ACCESS',
++ ]
++ 
++ foreach option_name : option_names
++   if get_option(option_name)
++     option_defs += f'-D@option_name@'
++   endif
++ endforeach
++ 
++ yyjson_inc = include_directories('src')
++ 
++ yyjson_lib = library(
++   'yyjson',
++   sources: files('src/yyjson.c', 'src/yyjson.h'),
++   c_args: [option_defs],
++   include_directories: yyjson_inc,
++   version: meson.project_version(),
++ )
++ 
++ yyjson_dep = declare_dependency(
++   include_directories: yyjson_inc,
++   link_with: yyjson_lib,
++ )
+diff -crB --new-file yyjson-0.12.0/meson.options yyjson-0.12.0-patched/meson.options
+*** yyjson-0.12.0/meson.options	1969-12-31 16:00:00.000000000 -0800
+--- yyjson-0.12.0-patched/meson.options	2025-08-28 19:26:52.203882329 -0700
+***************
+*** 0 ****
+--- 1,55 ----
++ option(
++   'YYJSON_DISABLE_READER',
++   type: 'boolean',
++   description: 'Disable JSON reader',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_WRITER',
++   type: 'boolean',
++   description: 'Disable JSON writer',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_INCR_READER',
++   type: 'boolean',
++   description: 'Disable incremental reader',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_UTILS',
++   type: 'boolean',
++   description: 'Disable JSON Pointer, JSON Patch, JSON Merge Patch',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_FAST_FP_CONV',
++   type: 'boolean',
++   description: 'Disable custom floating-point number conversion',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_NON_STANDARD',
++   type: 'boolean',
++   description: 'Disable non-standard JSON support',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_UTF8_VALIDATION',
++   type: 'boolean',
++   description: 'Disable UTF-8 validation',
++   value: false,
++ )
++ 
++ option(
++   'YYJSON_DISABLE_UNALIGNED_MEMORY_ACCESS',
++   type: 'boolean',
++   description: 'Disable unaligned memory access explicit',
++   value: false,
++ )
